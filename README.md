@@ -97,12 +97,11 @@ Before submitting, update the following in `index.html`:
 **GitHub Pages (recommended)**
 1. Push to a public GitHub repo
 2. Go to Settings → Pages → Source: `main` branch, `/ (root)`
-3. Your site will be live at `https://yourusername.github.io/repo-name`
+3. Your site will be live at `https://phuthumamavusoportfolio.netlify.app/)`
 
-**Netlify (drag & drop)**
-1. Go to [netlify.com/drop](https://app.netlify.com/drop)
-2. Drag the `index.html` file into the browser
-3. Live in under 30 seconds
+**Netlify**
+1. Go to [Portfolio](https://phuthumamavusoportfolio.netlify.app/)
+
 
 ---
 
