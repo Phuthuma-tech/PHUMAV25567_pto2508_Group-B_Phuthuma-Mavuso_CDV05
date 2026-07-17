@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Phuthuma Mavuso — Developer portfolio showcasing data-driven software projects, skills in React, Python, and applied mathematics." />
+  <meta name="keywords" content="developer, portfolio, React, Python, data science, software engineer, South Africa" />
+  <meta name="author" content="Phuthuma Mavuso" />
+  <meta property="og:title" content="Phuthuma Mavuso — Developer Portfolio" />
+  <meta property="og:description" content="Data-literate developer bridging applied mathematics and software engineering." />
+  <meta property="og:type" content="website" />
+  <title>Phuthuma Mavuso — Developer Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       DESIGN TOKENS
+    ============================================ */
+    :root {
+      --c-bg:        #0F1923;
+      --c-surface:   #162230;
+      --c-border:    #1E3040;
+      --c-teal:      #00C9A7;
+      --c-amber:     #E8A838;
+      --c-text:      #F0EDE6;
+      --c-muted:     #8B929A;
+      --c-dim:       #4A5568;
+
+      --f-display: 'Space Grotesk', sans-serif;
+      --f-body:    'Inter', sans-serif;
+      --f-mono:    'JetBrains Mono', monospace;
+
+      --r-card: 8px;
+      --max-w: 1100px;
+      --nav-h: 64px;
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--c-bg);
+      color: var(--c-text);
+      font-family: var(--f-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ============================================
+       LAYOUT UTILITIES
+    ============================================ */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-label {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-teal);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--f-display);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+      color: var(--c-text);
+      line-height: 1.2;
+      margin-bottom: 48px;
+    }
+
+    /* ============================================
+       NAV
+    ============================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(15, 25, 35, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--c-border);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .nav-logo {
+      font-family: var(--f-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--c-teal);
+    }
+
+    .nav-logo span { color: var(--c-muted); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-family: var(--f-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--c-muted);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover { color: var(--c-text); }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--c-teal);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      width: 22px;
+      height: 2px;
+      background: var(--c-text);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: var(--c-surface);
+      border-bottom: 1px solid var(--c-border);
+      padding: 24px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 16px;
+      color: var(--c-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--c-teal); }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle grid bg */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--c-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--c-border) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Glow */
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,201,167,0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Data-output block — the signature element */
+    .hero-terminal {
+      font-family: var(--f-mono);
+      font-size: 13px;
+      color: var(--c-muted);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-terminal .prompt { color: var(--c-teal); }
+
+    .typed-text {
+      color: var(--c-text);
+      border-right: 2px solid var(--c-teal);
+      animation: blink 1s step-end infinite;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .hero-name {
+      font-family: var(--f-display);
+      font-size: clamp(42px, 7vw, 84px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-name .accent { color: var(--c-teal); }
+
+    .hero-tagline {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--c-muted);
+      max-width: 560px;
+      margin-bottom: 48px;
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      border-left: 2px solid var(--c-teal);
+      padding-left: 16px;
+    }
+
+    .stat-value {
+      font-family: var(--f-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--c-text);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--c-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--f-mono);
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--c-teal);
+      color: var(--c-bg);
+      font-family: var(--f-display);
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--r-card);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border: 1px solid var(--c-border);
+      color: var(--c-text);
+      font-family: var(--f-display);
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: var(--r-card);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--c-teal); transform: translateY(-2px); }
+
+    /* ============================================
+       ABOUT
+    ============================================ */
+    #about { background: var(--c-surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--c-muted);
+      margin-bottom: 16px;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-text strong { color: var(--c-text); font-weight: 500; }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-card {
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-card);
+      padding: 20px;
+    }
+
+    .about-card-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .about-card h4 {
+      font-family: var(--f-display);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--c-text);
+    }
+
+    .about-card p {
+      font-size: 13px;
+      color: var(--c-muted);
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       SKILLS
+    ============================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-group {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-card);
+      padding: 28px;
+    }
+
+    .skill-group-title {
+      font-family: var(--f-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--c-teal);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-group-title svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      color: var(--c-muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .skill-tag:hover { border-color: var(--c-teal); color: var(--c-teal); }
+
+    /* ============================================
+       PROJECTS
+    ============================================ */
+    #projects { background: var(--c-surface); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .project-card:hover {
+      border-color: var(--c-teal);
+      transform: translateY(-4px);
+    }
+
+    /* Project image / preview area */
+    .project-preview {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-preview-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .project-preview-label {
+      position: relative;
+      z-index: 1;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.6);
+      background: rgba(0,0,0,0.4);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* Unique gradient per project */
+    .preview-1 { background: linear-gradient(135deg, #0d3b30 0%, #0F1923 60%, #0a2535 100%); }
+    .preview-2 { background: linear-gradient(135deg, #1a2a0a 0%, #0F1923 60%, #1a1a0a 100%); }
+    .preview-3 { background: linear-gradient(135deg, #1a0a2e 0%, #0F1923 60%, #0a1a2e 100%); }
+    .preview-4 { background: linear-gradient(135deg, #2e1a0a 0%, #0F1923 60%, #1a0a10 100%); }
+
+    /* ASCII art decorations on previews */
+    .preview-ascii {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--f-mono);
+      font-size: 9px;
+      line-height: 1.4;
+      color: rgba(0,201,167,0.12);
+      padding: 16px;
+      white-space: pre;
+      pointer-events: none;
+    }
+
+    .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .project-type {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      color: var(--c-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .project-title {
+      font-family: var(--f-display);
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--c-text);
+      line-height: 1.25;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--c-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tech-badge {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(0,201,167,0.08);
+      border: 1px solid rgba(0,201,167,0.2);
+      color: var(--c-teal);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .project-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--c-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: var(--c-teal); }
+
+    .project-link svg { width: 14px; height: 14px; }
+
+    /* ============================================
+       EXPERIENCE
+    ============================================ */
+    .timeline {
+      position: relative;
+      max-width: 720px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 0;
+      width: 1px;
+      background: var(--c-border);
+    }
+
+    .timeline-item {
+      padding-left: 32px;
+      padding-bottom: 48px;
+      position: relative;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--c-teal);
+      border: 2px solid var(--c-bg);
+    }
+
+    .timeline-period {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      color: var(--c-teal);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .timeline-role {
+      font-family: var(--f-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--c-text);
+      margin-bottom: 4px;
+    }
+
+    .timeline-org {
+      font-size: 14px;
+      color: var(--c-amber);
+      margin-bottom: 10px;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--c-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================
+       CONTACT
+    ============================================ */
+    #contact { background: var(--c-surface); }
+
+    .contact-wrap {
+      max-width: 600px;
+    }
+
+    .contact-intro {
+      font-size: 15px;
+      color: var(--c-muted);
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-card);
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+
+    .contact-item:hover {
+      border-color: var(--c-teal);
+      transform: translateX(6px);
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(0,201,167,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--c-teal);
+    }
+
+    .contact-icon svg { width: 18px; height: 18px; }
+
+    .contact-detail { flex: 1; }
+
+    .contact-detail-label {
+      font-size: 12px;
+      color: var(--c-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--f-mono);
+      margin-bottom: 3px;
+    }
+
+    .contact-detail-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--c-text);
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--c-dim);
+      font-family: var(--f-mono);
+    }
+
+    .footer-copy span { color: var(--c-teal); }
+
+    .footer-nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-nav a {
+      font-size: 13px;
+      color: var(--c-dim);
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover { color: var(--c-muted); }
+
+    /* ============================================
+       SCROLL REVEAL
+    ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 768px) {
+      .section { padding: 64px 0; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-cards { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 24px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .about-cards { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-ghost { justify-content: center; }
+    }
+
+    /* ============================================
+       FOCUS / ACCESSIBILITY
+    ============================================ */
+    :focus-visible {
+      outline: 2px solid var(--c-teal);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAV ==================== -->
+  <nav aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="#hero">PN<span>/dev</span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleNav(this)">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+    <a href="#about" onclick="closeMobileNav()">About</a>
+    <a href="#skills" onclick="closeMobileNav()">Skills</a>
+    <a href="#projects" onclick="closeMobileNav()">Projects</a>
+    <a href="#experience" onclick="closeMobileNav()">Experience</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" aria-label="Introduction">
+    <div class="container hero-inner">
+
+      <!-- Signature element: typed terminal prompt -->
+      <div class="hero-terminal">
+        <span class="prompt">~/portfolio $</span>
+        <span class="typed-text" id="typedText"></span>
+      </div>
+
+      <h1 class="hero-name">
+        Phuthuma<br><span class="accent">Mavuso.</span>
+      </h1>
+
+      <p class="hero-tagline">
+        Developer and applied mathematician building software at the intersection of
+        data science, quantitative analysis, and clean user experience.
+      </p>
+
+      <div class="hero-stats" aria-label="Key stats">
+        <div class="stat">
+          <div class="stat-value">2+</div>
+          <div class="stat-label">Majors</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">5+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">ZA</div>
+          <div class="stat-label">Mpumalanga</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Learning</div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">
+          View Projects
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#contact" class="btn-ghost">
+          Get in Touch
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h12v9H2z"/><path d="M2 4l6 5 6-5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="section" aria-label="About me">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-text reveal">
+          <p class="section-label">About</p>
+          <h2 class="section-title">Where maths meets code.</h2>
+          <p>
+            I hold a dual major in <strong>Computational and Applied Mathematics</strong> and
+            <strong>Economic Science</strong>, a National Certificate in Data Science, and an
+            ongoing Certificate in Software Development — a combination that shapes how I approach
+            every problem: analytically first, then pragmatically.
+          </p>
+          <p>
+            My background spans clerical and operational experience at <strong>Eskom's Majuba
+            Power Station</strong>, where I developed an appreciation for systems, processes, and
+            the real-world impact of accurate data. That lens follows me into every line of code
+            I write.
+          </p>
+          <p>
+            I build things that are well-structured, readable, and purposeful — from vanilla
+            JavaScript apps and React component systems to Python automation tools and data
+            processing pipelines.
+          </p>
+        </div>
+
+        <div class="about-cards reveal">
+          <div class="about-card">
+            <div class="about-card-icon">📐</div>
+            <h4>Analytical thinking</h4>
+            <p>Applied maths background informs how I model problems before touching a keyboard.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">⚛️</div>
+            <h4>Front-end dev</h4>
+            <p>React, Vite, Web Components, and vanilla JS — from wireframe to deployment.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🐍</div>
+            <h4>Python & data</h4>
+            <p>Automation, PDF generation, Excel modelling, and data pipeline work.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">📊</div>
+            <h4>Economics lens</h4>
+            <p>Cost modelling, financial analysis, and data-driven decision-making.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== SKILLS ==================== -->
+  <section id="skills" class="section" aria-label="Skills">
+    <div class="container">
+      <p class="section-label reveal">Tech stack</p>
+      <h2 class="section-title reveal">Tools of the trade.</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Languages
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">R</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Frameworks & Libraries
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Vite</span>
+            <span class="skill-tag">Web Components</span>
+            <span class="skill-tag">pandas</span>
+            <span class="skill-tag">matplotlib</span>
+            <span class="skill-tag">openpyxl</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            Tools & Workflow
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">npm</span>
+            <span class="skill-tag">JSDoc</span>
+            <span class="skill-tag">Figma</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Data & Analysis
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Data Science</span>
+            <span class="skill-tag">Excel (Advanced)</span>
+            <span class="skill-tag">Applied Maths</span>
+            <span class="skill-tag">Statistics</span>
+            <span class="skill-tag">Econometrics</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section id="projects" class="section" aria-label="Projects">
+    <div class="container">
+      <p class="section-label reveal">Work</p>
+      <h2 class="section-title reveal">Selected projects.</h2>
+
+      <div class="projects-grid">
+
+        <!-- Project 1: DJS03 Podcast App -->
+        <article class="project-card reveal" aria-label="Podcast Discovery App">
+          <div class="project-preview">
+            <div class="project-preview-bg preview-1"></div>
+            <div class="preview-ascii">┌─────────────────────┐
+│  PODCAST DISCOVERY  │
+│  ─────────────────  │
+│  [🎙] Episode 1     │
+│  [🎙] Episode 2     │
+│  ─────────────────  │
+│  ♥ Favourites   ▶  │
+└─────────────────────┘</div>
+            <span class="project-preview-label">DJS03 · React App</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">Front-end</span>
+            </div>
+            <h3 class="project-title">Podcast Discovery App</h3>
+            <p class="project-desc">
+              A full-featured podcast discovery application built with React and Vite. Features a
+              multi-file component architecture, centralised API layer, JSDoc documentation,
+              favourites system, and genre filtering — structured for maintainability and scale.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Vite</span>
+              <span class="tech-badge">JSDoc</span>
+              <span class="tech-badge">CSS Modules</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Phuthuma-tech/PHUMAV25567_pto2508_Group-B_Phuthuma-Mavuso_DJS03.git" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View DJS03 on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Fuel Report Generator -->
+        <article class="project-card reveal" aria-label="Fuel Report Generator">
+          <div class="project-preview">
+            <div class="project-preview-bg preview-2"></div>
+            <div class="preview-ascii">╔═══════════════════╗
+║  FUEL REPORT GEN  ║
+║  ───────────────  ║
+║  ▓▓▓░░░ 68% KPI  ║
+║  📊 Charts: 4    ║
+║  📄 PDF  ✓       ║
+║  📗 Excel✓       ║
+╚═══════════════════╝</div>
+            <span class="project-preview-label">Python · Desktop App</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">Data / Automation</span>
+            </div>
+            <h3 class="project-title">Fuel Report Generator</h3>
+            <p class="project-desc">
+              A portable Python desktop application for processing vehicle fuel logs. Reads CSV
+              data, computes KPI summaries, and outputs both PDF reports (with embedded charts)
+              and formatted Excel workbooks — designed to run from a USB drive with no install.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">pandas</span>
+              <span class="tech-badge">matplotlib</span>
+              <span class="tech-badge">openpyxl</span>
+              <span class="tech-badge">reportlab</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/PhuthumaMavuso" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Fuel Report Generator on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Kanban App -->
+        <article class="project-card reveal" aria-label="Kanban Task Manager">
+          <div class="project-preview">
+            <div class="project-preview-bg preview-3"></div>
+            <div class="preview-ascii">┌───────┬──────────┬──────┐
+│  TODO │   DOING  │ DONE │
+│ ───── │ ──────── │ ──── │
+│ [■■■] │  [■■■■] │[■■■] │
+│ [■■■] │          │[■■■] │
+│       │  [■■■■] │      │
+└───────┴──────────┴──────┘</div>
+            <span class="project-preview-label">Kanban · Vanilla JS</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">Full-stack (client)</span>
+            </div>
+            <h3 class="project-title">Kanban Task Manager</h3>
+            <p class="project-desc">
+              A modular Kanban board application built in vanilla JavaScript across multiple
+              ES modules. Features dark mode, a custom modal system, drag-and-drop task
+              management, sidebar navigation, and localStorage persistence.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">ES Modules</span>
+              <span class="tech-badge">CSS Custom Props</span>
+              <span class="tech-badge">localStorage</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Phuthuma-tech/PHUMAV25567_pto2508_Group-B_Phuthuma-Mavuso_JSL_Portfolio-Piece.git" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Kanban Task Manager on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Web Component Podcast Card (DJS02) -->
+        <article class="project-card reveal" aria-label="Podcast Card Web Component">
+          <div class="project-preview">
+            <div class="project-preview-bg preview-4"></div>
+            <div class="preview-ascii">  &lt;podcast-card&gt;
+  ┌───────────────────┐
+  │  🎙  Episode Nm  │
+  │  ─────────────── │
+  │  Shadow DOM ✓    │
+  │  Custom Events ✓ │
+  └───────────────── ┘
+  &lt;/podcast-card&gt;</div>
+            <span class="project-preview-label">DJS02 · Web Component</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">Web Standards</span>
+            </div>
+            <h3 class="project-title">Podcast Card Web Component</h3>
+            <p class="project-desc">
+              A framework-free reusable podcast card built as a native Web Component using
+              Shadow DOM for encapsulation and custom events for inter-component communication.
+              Demonstrates deep understanding of the browser platform without relying on libraries.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Web Components</span>
+              <span class="tech-badge">Shadow DOM</span>
+              <span class="tech-badge">Custom Events</span>
+              <span class="tech-badge">Vanilla JS</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Phuthuma-tech/PHUMAV25567_pto2508_Group-B_Phuthuma-Mavuso_DJS02.git" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Web Component on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section id="experience" class="section" aria-label="Experience and education">
+    <div class="container">
+      <p class="section-label reveal">Background</p>
+      <h2 class="section-title reveal">Experience & Education.</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <p class="timeline-period">2026 – Present</p>
+          <h3 class="timeline-role">Certificate in Software Development</h3>
+          <p class="timeline-org">CodeSpace Academy</p>
+          <p class="timeline-desc">
+            Building a structured portfolio of progressive JavaScript and React projects (DJS series),
+            covering vanilla JS, Web Components, React with Vite, and full-stack concepts. Emphasis on
+            clean code, documentation, and real-world application architecture.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <p class="timeline-period">2023</p>
+          <h3 class="timeline-role">National Certificate — Data Science</h3>
+          <p class="timeline-org">Distance Learning / Professional Development</p>
+          <p class="timeline-desc">
+            Covered data wrangling, statistical modelling, visualisation, and applied machine
+            learning fundamentals using Python and R.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <p class="timeline-period">2025 – 2026</p>
+          <h3 class="timeline-role">General Worker / Clerical Administration</h3>
+          <p class="timeline-org">Eskom — Majuba Power Station, Mpumalanga</p>
+          <p class="timeline-desc">
+            Gained hands-on operational and administrative experience at one of South Africa's
+            largest coal-fired power stations. Developed an appreciation for process discipline,
+            data accuracy, and the real cost of errors at scale.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <p class="timeline-period">2016 – 2020</p>
+          <h3 class="timeline-role">BSc — Computational & Applied Mathematics + Economic Science</h3>
+          <p class="timeline-org">University (Dual Major)</p>
+          <p class="timeline-desc">
+            Dual major in Computational and Applied Mathematics and Economic Science. Built a
+            strong foundation in numerical methods, linear algebra, econometrics, cost modelling,
+            and quantitative analysis — the analytical core behind every software project.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="section" aria-label="Contact">
+    <div class="container">
+      <p class="section-label reveal">Get in touch</p>
+      <h2 class="section-title reveal">Let's build something.</h2>
+
+      <div class="contact-wrap">
+        <p class="contact-intro reveal">
+          I'm open to junior developer roles, data-adjacent positions, and collaborative projects.
+          If you're looking for someone who can think in both equations and components — reach out.
+        </p>
+
+        <div class="contact-links">
+
+          <a href="mailto:phuthumamavuso@gmail.com" class="contact-item reveal" aria-label="Send email">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M2 4l10 8 10-8"/>
+              </svg>
+            </div>
+            <div class="contact-detail">
+              <p class="contact-detail-label">Email</p>
+              <p class="contact-detail-value">phuthumamavuso@gmail.com</p>
+            </div>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+
+          <a href="https://github.com/Phuthuma-tech" target="_blank" rel="noopener noreferrer" class="contact-item reveal" aria-label="Visit GitHub profile">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            <div class="contact-detail">
+              <p class="contact-detail-label">GitHub</p>
+              <p class="contact-detail-value">https://github.com/Phuthuma-tech</p>
+            </div>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+
+          <a href="https://www.linkedin.com/in/phuthuma-mavuso-3b60b6124" target="_blank" rel="noopener noreferrer" class="contact-item reveal" aria-label="Visit LinkedIn profile">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </div>
+            <div class="contact-detail">
+              <p class="contact-detail-label">LinkedIn</p>
+              <p class="contact-detail-value">https://www.linkedin.com/in/phuthuma-mavuso-3b60b6124</p>
+            </div>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;width:100%;">
+      <p class="footer-copy">
+        © 2026 <span>Phuthuma Mavuso</span> — Built with HTML, CSS &amp; JavaScript
+      </p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    /* ---- Typed hero text ---- */
+    const phrases = [
+      'whoami',
+      'Phuthuma Mavuso',
+      'developer --type full-stack',
+      'python data_science.py',
+      'npm run dev',
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const el = document.getElementById('typedText');
+
+    function type() {
+      const current = phrases[phraseIndex];
+      if (!deleting) {
+        el.textContent = current.slice(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) {
+          // Pause then delete
+          setTimeout(() => { deleting = true; type(); }, 1800);
+          return;
+        }
+      } else {
+        el.textContent = current.slice(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+      }
+      const speed = deleting ? 50 : 85;
+      setTimeout(type, speed);
+    }
+    setTimeout(type, 600);
+
+    /* ---- Nav toggle (mobile) ---- */
+    function toggleNav(btn) {
+      const nav = document.getElementById('mobileNav');
+      const open = nav.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    }
+
+    function closeMobileNav() {
+      const nav = document.getElementById('mobileNav');
+      const btn = document.querySelector('.nav-toggle');
+      nav.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', false);
+    }
+
+    /* ---- Scroll reveal ---- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ---- Active nav highlight on scroll ---- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--c-text)'
+          : '';
+      });
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
